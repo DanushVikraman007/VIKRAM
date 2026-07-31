@@ -1,0 +1,64 @@
+name: portfolio_studio
+description: >
+  A cross-platform shell around danushvikraman's portfolio website — the site
+  remains the renderer and editor; this app is the project manager, local
+  server, and publishing/version-history layer around it. See
+  PORTFOLIO_STUDIO_ARCHITECTURE.md for the full design.
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+# ---------------------------------------------------------------------------
+# IMPORTANT — read this before running `flutter pub get`:
+#
+# This pubspec deliberately does NOT pin third-party package versions. This
+# project was generated without live access to pub.dev (no network route to
+# verify current version numbers from where it was written), and shipping a
+# guessed/stale version constraint would be worse than shipping none. Instead,
+# run the `flutter pub add` commands listed in README.md's Setup section
+# first — that command always resolves to whatever is actually current and
+# writes the correct entry into this file for you. After that, everything
+# below `dependencies:`/`dev_dependencies:` will be populated correctly and
+# `flutter pub get` will work normally from then on.
+# ---------------------------------------------------------------------------
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Run the `flutter pub add` block in README.md to fill in the rest:
+  # flutter_riverpod, path, path_provider, file_picker, shelf, shelf_static,
+  # webview_flutter (+ platform packages), http.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  # The bundled reference site — danushvikraman's actual portfolio, used
+  # verbatim as the starting point for every new project (see
+  # lib/data/filesystem/project_repository_impl.dart). Every file here is a
+  # 1:1 copy of the analyzed repo; nothing inside it has been modified.
+  assets:
+    - assets/reference_website/index.html
+    - assets/reference_website/site-config.json
+    - assets/reference_website/css/tokens.css
+    - assets/reference_website/css/base.css
+    - assets/reference_website/css/components.css
+    - assets/reference_website/css/admin.css
+    - assets/reference_website/js/main.js
+    - assets/reference_website/js/state.js
+    - assets/reference_website/js/render.js
+    - assets/reference_website/js/theme.js
+    - assets/reference_website/js/atom.js
+    - assets/reference_website/js/particles.js
+    - assets/reference_website/js/admin.js
+    - assets/reference_website/js/github.js
+    - assets/reference_website/js/resume.js
+    - assets/reference_website/js/resume-latex.js
+    - assets/reference_website/resume/resume-template.tex
